@@ -7,14 +7,16 @@ export default function Home() {
   useEffect(() => {
     const elements = document.getElementById("content")?.children as HTMLCollectionOf<HTMLElement> | undefined;
     const totalElements = elements?.length || 0;
-    const maxDuration = totalElements * 500 * 2 + 1000; // Total duration for the entire animation sequence
+    const initialDelay = 3000; // Initial delay before starting the animation
+    const holdDuration = 1000; // Duration to hold the pink background
+    const maxDuration = (totalElements * 500 * 2) + initialDelay + holdDuration; // Total duration for the entire animation sequence
     const timeouts: NodeJS.Timeout[] = [];
 
     for (let i = 0; i < totalElements; i++) {
       const timeout1 = setTimeout(() => {
         const element = elements?.[i];
         element?.classList.add("transition-all", "duration-1000", "bg-pink-600", "ease-out");
-      }, i * 500);
+      }, initialDelay + (i * 500));
       timeouts.push(timeout1);
     }
 
